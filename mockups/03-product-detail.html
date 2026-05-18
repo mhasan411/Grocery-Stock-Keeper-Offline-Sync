@@ -1,380 +1,177 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
-  <title>Product Detail — Grocery Stock Keeper</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
-  <link rel="stylesheet" href="material3.css">
-  <style>
-    .material-symbols-rounded {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      font-size: 24px;
-    }
-    .material-symbols-rounded.filled {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-
-    .hero-card {
-      margin: 0 16px;
-      padding: 20px;
-      background: linear-gradient(135deg, var(--md-sys-color-primary-container) 0%, var(--md-sys-color-surface-container) 100%);
-      border-radius: var(--md-sys-shape-large);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero-emoji {
-      width: 64px;
-      height: 64px;
-      border-radius: var(--md-sys-shape-medium);
-      background: var(--md-sys-color-surface-container-lowest);
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      flex-shrink: 0;
-      box-shadow: var(--md-sys-elevation-1);
-    }
-    .hero-info { flex: 1; }
-    .hero-name {
-      font: var(--md-sys-typescale-title-large);
-      font-weight: 600;
-    }
-    .hero-brand {
-      font: var(--md-sys-typescale-body-medium);
-      color: var(--md-sys-color-on-surface-variant);
-      margin-top: 2px;
-    }
-    .hero-category {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: var(--md-sys-shape-full);
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-      font: var(--md-sys-typescale-label-small);
-    }
-
-    .price-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin: 16px;
-    }
-    .price-tile {
-      padding: 12px;
-      border-radius: var(--md-sys-shape-medium);
-      text-align: center;
-    }
-    .price-tile .price-label {
-      font: var(--md-sys-typescale-label-small);
-      opacity: 0.8;
-      margin-bottom: 4px;
-    }
-    .price-tile .price-value {
-      font: var(--md-sys-typescale-title-medium);
-      font-weight: 700;
-    }
-    .price-tile.cost {
-      background: var(--md-sys-color-tertiary-container);
-      color: var(--md-sys-color-on-tertiary-container);
-    }
-    .price-tile.wholesale {
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-    }
-    .price-tile.retail {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-    }
-
-    .stock-section {
-      margin: 0 16px;
-      padding: 16px;
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: var(--md-sys-shape-medium);
-      box-shadow: var(--md-sys-elevation-1);
-    }
-    .stock-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-    }
-    .stock-label {
-      font: var(--md-sys-typescale-body-medium);
-      color: var(--md-sys-color-on-surface-variant);
-    }
-    .stock-value {
-      font: var(--md-sys-typescale-title-medium);
-      font-weight: 600;
-    }
-    .stock-big {
-      text-align: center;
-      padding: 12px 0;
-    }
-    .stock-big .big-value {
-      font: var(--md-sys-typescale-display-medium);
-      color: var(--md-sys-color-primary);
-    }
-    .stock-big .big-label {
-      font: var(--md-sys-typescale-label-medium);
-      color: var(--md-sys-color-on-surface-variant);
-      margin-top: 4px;
-    }
-
-    .detail-section {
-      margin: 16px;
-    }
-    .detail-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
-    }
-    .detail-row:last-child { border-bottom: 0; }
-    .detail-row .dk {
-      font: var(--md-sys-typescale-body-medium);
-      color: var(--md-sys-color-on-surface-variant);
-    }
-    .detail-row .dv {
-      font: var(--md-sys-typescale-body-large);
-      font-weight: 500;
-      text-align: right;
-    }
-
-    .history-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
-    }
-    .history-item:last-child { border-bottom: 0; }
-    .h-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--md-sys-shape-full);
-      flex-shrink: 0;
-    }
-    .h-dot.green { background: #1B8755; }
-    .h-dot.red { background: var(--md-sys-color-error); }
-    .h-dot.orange { background: #E67C00; }
-    .h-info { flex: 1; }
-    .h-title { font: var(--md-sys-typescale-body-medium); }
-    .h-sub { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
-    .h-amount { font: var(--md-sys-typescale-label-large); font-weight: 600; }
-
-    .action-bar {
-      display: flex;
-      gap: 8px;
-      margin: 16px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>পণ্যের বিস্তারিত — Grocery Stock Keeper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { 'bn': ['"Hind Siliguri"', 'sans-serif'] }, colors: { brand: { DEFAULT: '#0f766e', light: '#ccfbf1', dark: '#0d5f59' }, danger: '#dc2626' } } }
+        }
+    </script>
+    <style>
+        body { font-family: 'Hind Siliguri', sans-serif; background: #f3f4f6; }
+        .mobile-screen { width: 360px; min-height: 740px; background: #f9fafb; border-radius: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); overflow-y: auto; position: relative; border: 8px solid #fff; display: flex; flex-direction: column; margin: 0 auto; }
+        .mobile-screen::-webkit-scrollbar { display: none; }
+        .status-bar { height: 24px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; font-size: 11px; font-weight: 600; }
+    </style>
 </head>
-<body>
-  <div class="scaffold">
-    <!-- AppBar -->
-    <div class="app-bar">
-      <div class="leading" onclick="location.href='02-products.html'">
-        <span class="material-symbols-rounded">arrow_back</span>
-      </div>
-      <div class="title-section">
-        <div class="title bn">পণ্যের বিস্তারিত</div>
-      </div>
-      <div class="trailing">
-        <span class="material-symbols-rounded">edit</span>
-      </div>
-      <div class="trailing">
-        <span class="material-symbols-rounded">delete_outline</span>
-      </div>
+<body class="p-4 font-bn">
+    <div class="mobile-screen">
+        <!-- Header with product hero -->
+        <div class="bg-brand text-white rounded-b-3xl pb-5 shadow-md relative z-10">
+            <div class="status-bar text-white pt-2">
+                <span>৯:৪১</span>
+                <div class="flex gap-1 items-center"><i class="fas fa-signal text-[10px]"></i><i class="fas fa-wifi text-[10px]"></i><i class="fas fa-battery-full text-[10px]"></i></div>
+            </div>
+            <div class="flex items-center justify-between px-4 mt-2">
+                <a href="02-products.html"><i class="fas fa-arrow-left text-white"></i></a>
+                <span class="text-sm font-bold">পণ্যের বিস্তারিত</span>
+                <i class="fas fa-pen text-white/80 text-sm"></i>
+            </div>
+            <div class="flex items-center gap-4 px-5 mt-4">
+                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl">🍚</div>
+                <div>
+                    <h2 class="text-lg font-bold leading-tight">মিনিকেট চাল</h2>
+                    <p class="text-sm opacity-90">(২৫ কেজি বস্তা)</p>
+                    <p class="text-xs opacity-70 mt-1">City Group · SKU: RC-MNK-25</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 px-4 pb-24 -mt-3 relative z-20">
+            <!-- 3 Prices -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+                <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm text-center">
+                    <p class="text-[10px] text-gray-500 font-medium">ক্রয় মূল্য</p>
+                    <p class="text-base font-bold text-gray-800 mt-0.5">৳১,৮২০</p>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm text-center">
+                    <p class="text-[10px] text-gray-500 font-medium">পাইকারী</p>
+                    <p class="text-base font-bold text-blue-600 mt-0.5">৳১,৯০০</p>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm text-center">
+                    <p class="text-[10px] text-gray-500 font-medium">খুচরা</p>
+                    <p class="text-base font-bold text-brand mt-0.5">৳১,৯৫০</p>
+                </div>
+            </div>
+
+            <!-- Margin -->
+            <div class="bg-green-50 border border-green-100 rounded-xl p-3 flex justify-around mb-4">
+                <div class="text-center">
+                    <p class="text-[10px] text-gray-500">পাইকারী মার্জিন</p>
+                    <p class="text-sm font-bold text-green-700">৳৮০ (৪.৪%)</p>
+                </div>
+                <div class="w-px bg-green-200"></div>
+                <div class="text-center">
+                    <p class="text-[10px] text-gray-500">খুচরা মার্জিন</p>
+                    <p class="text-sm font-bold text-green-700">৳১৩০ (৭.১%)</p>
+                </div>
+            </div>
+
+            <!-- Stock Info -->
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 mb-4">
+                <div class="text-center mb-3">
+                    <p class="text-[11px] text-gray-500">বর্তমান স্টক</p>
+                    <p class="text-4xl font-bold text-brand">৪৪</p>
+                    <p class="text-xs text-gray-500">বস্তা</p>
+                </div>
+                <div class="border-t border-gray-100 pt-3 space-y-2">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">শেষ গণনা</span>
+                        <span class="font-semibold">৩ মে ২০২৬</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">এই মাসে ক্রয়</span>
+                        <span class="font-bold text-green-600">+২০ বস্তা</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-500">রিঅর্ডার লেভেল</span>
+                        <span class="font-semibold">১৫ বস্তা</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3 mb-4">
+                <a href="04-stock-count.html" class="flex-1 bg-brand text-white py-3 rounded-xl text-sm font-bold flex justify-center items-center gap-2">
+                    <i class="fas fa-clipboard-check text-xs"></i> স্টক আপডেট
+                </a>
+                <a href="05-purchase.html" class="flex-1 bg-white border border-gray-200 text-gray-700 py-3 rounded-xl text-sm font-bold flex justify-center items-center gap-2">
+                    <i class="fas fa-truck text-xs"></i> ক্রয় যোগ
+                </a>
+            </div>
+
+            <!-- Details -->
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden mb-4">
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between">
+                    <span class="text-sm text-gray-500">ক্যাটাগরি</span>
+                    <span class="text-sm font-semibold">চাল ও ডাল</span>
+                </div>
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between">
+                    <span class="text-sm text-gray-500">কোম্পানি</span>
+                    <span class="text-sm font-semibold">City Group</span>
+                </div>
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between">
+                    <span class="text-sm text-gray-500">সাপ্লায়ার</span>
+                    <span class="text-sm font-semibold">করিম এন্টারপ্রাইজ</span>
+                </div>
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between">
+                    <span class="text-sm text-gray-500">অন্যান্য নাম</span>
+                    <span class="text-sm font-medium text-gray-600">miniket, chal, rice</span>
+                </div>
+                <div class="px-4 py-3 flex justify-between">
+                    <span class="text-sm text-gray-500">যোগ হয়েছে</span>
+                    <span class="text-sm font-semibold">১৫ জানুয়ারি ২০২৬</span>
+                </div>
+            </div>
+
+            <!-- History -->
+            <h4 class="text-sm font-bold text-gray-800 mb-2">স্টক ইতিহাস</h4>
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">ক্রয় (মাল এসেছে)</p>
+                        <p class="text-[11px] text-gray-400">Asha · ১৫ মে ২০২৬</p>
+                    </div>
+                    <span class="text-sm font-bold text-green-600">+২০</span>
+                </div>
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">মাসিক গণনা (মে)</p>
+                        <p class="text-[11px] text-gray-400">Manager · ৩ মে ২০২৬</p>
+                    </div>
+                    <span class="text-sm font-bold text-gray-600">= ২৪</span>
+                </div>
+                <div class="px-4 py-3 border-b border-gray-50 flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">ক্রয়</p>
+                        <p class="text-[11px] text-gray-400">Manager · ২০ এপ্রিল ২০২৬</p>
+                    </div>
+                    <span class="text-sm font-bold text-green-600">+৩০</span>
+                </div>
+                <div class="px-4 py-3 flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">সমন্বয় (ভেজা/নষ্ট)</p>
+                        <p class="text-[11px] text-gray-400">Manager · ২৫ মার্চ ২০২৬</p>
+                    </div>
+                    <span class="text-sm font-bold text-danger">−২</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="absolute bottom-0 w-full bg-white border-t border-gray-200 flex justify-between items-center px-6 py-2 text-[10px] text-gray-400 z-50">
+            <a href="01-dashboard.html" class="flex flex-col items-center gap-1"><i class="fas fa-home text-lg"></i> হোম</a>
+            <a href="02-products.html" class="flex flex-col items-center gap-1 text-brand"><i class="fas fa-boxes-stacked text-lg"></i> পণ্য</a>
+            <div class="relative w-12 h-10"></div>
+            <a href="06-reports.html" class="flex flex-col items-center gap-1"><i class="fas fa-chart-pie text-lg"></i> রিপোর্ট</a>
+            <a href="07-settings.html" class="flex flex-col items-center gap-1"><i class="fas fa-cog text-lg"></i> সেটিংস</a>
+            <a href="05-purchase.html" class="absolute left-1/2 -translate-x-1/2 -top-6 bg-brand text-white w-14 h-14 rounded-full flex justify-center items-center text-2xl shadow-[0_4px_12px_rgba(15,118,110,0.4)] border-4 border-white">+</a>
+        </div>
     </div>
-
-    <div class="body" style="padding-top: 8px;">
-      <!-- Hero -->
-      <div class="hero-card">
-        <div class="hero-emoji">🍚</div>
-        <div class="hero-info">
-          <div class="hero-name bn">মিনিকেট চাল (২৫ কেজি)</div>
-          <div class="hero-brand">City Group · SKU: RC-MNK-25</div>
-          <div class="hero-category bn">
-            <span class="material-symbols-rounded" style="font-size:14px;">category</span>
-            চাল ও ডাল
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Prices -->
-      <div class="section-header px-16 bn">মূল্য তথ্য</div>
-      <div class="price-grid">
-        <div class="price-tile cost">
-          <div class="price-label bn">ক্রয় মূল্য</div>
-          <div class="price-value">৳১,৮২০</div>
-        </div>
-        <div class="price-tile wholesale">
-          <div class="price-label bn">পাইকারী</div>
-          <div class="price-value">৳১,৯০০</div>
-        </div>
-        <div class="price-tile retail">
-          <div class="price-label bn">খুচরা</div>
-          <div class="price-value">৳১,৯৫০</div>
-        </div>
-      </div>
-
-      <!-- Margin info -->
-      <div class="card-outlined" style="margin: 0 16px; display:flex; justify-content:space-around; padding:12px;">
-        <div style="text-align:center;">
-          <div style="font:var(--md-sys-typescale-label-small); color:var(--md-sys-color-on-surface-variant);" class="bn">পাইকারী মার্জিন</div>
-          <div style="font:var(--md-sys-typescale-title-medium); font-weight:700; color:#1B8755;">৳৮০ <span style="font-size:12px;">(৪.৪%)</span></div>
-        </div>
-        <div style="width:1px; background:var(--md-sys-color-outline-variant);"></div>
-        <div style="text-align:center;">
-          <div style="font:var(--md-sys-typescale-label-small); color:var(--md-sys-color-on-surface-variant);" class="bn">খুচরা মার্জিন</div>
-          <div style="font:var(--md-sys-typescale-title-medium); font-weight:700; color:#1B8755;">৳১৩০ <span style="font-size:12px;">(৭.১%)</span></div>
-        </div>
-      </div>
-
-      <!-- Stock -->
-      <div class="section-header px-16 bn">স্টক তথ্য</div>
-      <div class="stock-section">
-        <div class="stock-big">
-          <div class="big-value bn">৪৪</div>
-          <div class="big-label bn">বস্তা বর্তমান স্টকে আছে</div>
-        </div>
-        <div style="height:1px; background:var(--md-sys-color-outline-variant); margin:8px 0;"></div>
-        <div class="stock-row">
-          <span class="stock-label bn">শেষ গণনা</span>
-          <span class="stock-value bn">৩ মে ২০২৬</span>
-        </div>
-        <div class="stock-row">
-          <span class="stock-label bn">এই মাসে ক্রয়</span>
-          <span class="stock-value" style="color:#1B8755;">+২০ বস্তা</span>
-        </div>
-        <div class="stock-row">
-          <span class="stock-label bn">রিঅর্ডার লেভেল</span>
-          <span class="stock-value bn">১৫ বস্তা</span>
-        </div>
-      </div>
-
-      <!-- Action buttons -->
-      <div class="action-bar">
-        <button class="btn-tonal" style="flex:1;" onclick="location.href='04-stock-count.html'">
-          <span class="material-symbols-rounded" style="font-size:18px;">inventory_2</span>
-          <span class="bn">স্টক আপডেট</span>
-        </button>
-        <button class="btn-tonal" style="flex:1;" onclick="location.href='05-purchase.html'">
-          <span class="material-symbols-rounded" style="font-size:18px;">local_shipping</span>
-          <span class="bn">ক্রয় যোগ</span>
-        </button>
-      </div>
-
-      <!-- Details -->
-      <div class="section-header px-16 bn">বিস্তারিত তথ্য</div>
-      <div class="detail-section" style="margin-top:0;">
-        <div class="detail-row">
-          <span class="dk bn">একক</span>
-          <span class="dv bn">বস্তা (২৫ কেজি)</span>
-        </div>
-        <div class="detail-row">
-          <span class="dk bn">কোম্পানি</span>
-          <span class="dv">City Group</span>
-        </div>
-        <div class="detail-row">
-          <span class="dk bn">সাপ্লায়ার</span>
-          <span class="dv bn">করিম এন্টারপ্রাইজ</span>
-        </div>
-        <div class="detail-row">
-          <span class="dk bn">অন্যান্য নাম</span>
-          <span class="dv">miniket, chal, rice</span>
-        </div>
-        <div class="detail-row">
-          <span class="dk bn">যোগ হয়েছে</span>
-          <span class="dv bn">১৫ জানুয়ারি ২০২৬</span>
-        </div>
-      </div>
-
-      <!-- History -->
-      <div class="section-header px-16 bn">স্টক ইতিহাস</div>
-      <div class="card-outlined" style="margin: 0 16px;">
-        <div class="history-item">
-          <span class="h-dot green"></span>
-          <div class="h-info">
-            <div class="h-title bn">ক্রয় (মাল এসেছে)</div>
-            <div class="h-sub">Asha · ১৫ মে ২০২৬</div>
-          </div>
-          <span class="h-amount" style="color:#1B8755;">+২০</span>
-        </div>
-        <div class="history-item">
-          <span class="h-dot orange"></span>
-          <div class="h-info">
-            <div class="h-title bn">মাসিক গণনা (মে)</div>
-            <div class="h-sub">Manager · ৩ মে ২০২৬</div>
-          </div>
-          <span class="h-amount">= ২৪</span>
-        </div>
-        <div class="history-item">
-          <span class="h-dot green"></span>
-          <div class="h-info">
-            <div class="h-title bn">ক্রয়</div>
-            <div class="h-sub">Manager · ২০ এপ্রিল ২০২৬</div>
-          </div>
-          <span class="h-amount" style="color:#1B8755;">+৩০</span>
-        </div>
-        <div class="history-item">
-          <span class="h-dot orange"></span>
-          <div class="h-info">
-            <div class="h-title bn">মাসিক গণনা (এপ্রিল)</div>
-            <div class="h-sub">Rahim · ১ এপ্রিল ২০২৬</div>
-          </div>
-          <span class="h-amount">= ১৮</span>
-        </div>
-        <div class="history-item">
-          <span class="h-dot red"></span>
-          <div class="h-info">
-            <div class="h-title bn">সমন্বয় (ভেজা/নষ্ট)</div>
-            <div class="h-sub">Manager · ২৫ মার্চ ২০২৬</div>
-          </div>
-          <span class="h-amount" style="color:var(--md-sys-color-error);">−২</span>
-        </div>
-      </div>
-
-      <div style="height: 32px;"></div>
-    </div>
-
-    <!-- Bottom Navigation -->
-    <nav class="nav-bar">
-      <button class="nav-item" onclick="location.href='01-dashboard.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">home</span>
-        <span class="label bn">হোম</span>
-      </button>
-      <button class="nav-item active">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon filled">inventory_2</span>
-        <span class="label bn">পণ্য</span>
-      </button>
-      <button class="nav-item" onclick="location.href='05-purchase.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">local_shipping</span>
-        <span class="label bn">ক্রয়</span>
-      </button>
-      <button class="nav-item" onclick="location.href='06-reports.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">bar_chart</span>
-        <span class="label bn">রিপোর্ট</span>
-      </button>
-      <button class="nav-item" onclick="location.href='07-settings.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">settings</span>
-        <span class="label bn">সেটিংস</span>
-      </button>
-    </nav>
-  </div>
 </body>
 </html>

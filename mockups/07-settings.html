@@ -1,357 +1,147 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
-  <title>Settings — Grocery Stock Keeper</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
-  <link rel="stylesheet" href="material3.css">
-  <style>
-    .material-symbols-rounded {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      font-size: 24px;
-    }
-    .material-symbols-rounded.filled {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-
-    .settings-group {
-      margin: 8px 16px 16px;
-    }
-    .settings-group-title {
-      font: var(--md-sys-typescale-label-large);
-      color: var(--md-sys-color-primary);
-      padding: 16px 0 8px;
-    }
-
-    .setting-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
-    }
-    .setting-item:last-child { border-bottom: 0; }
-    .setting-item .si-icon {
-      width: 24px;
-      height: 24px;
-      color: var(--md-sys-color-on-surface-variant);
-      flex-shrink: 0;
-    }
-    .setting-item .si-content { flex: 1; min-width: 0; }
-    .setting-item .si-title {
-      font: var(--md-sys-typescale-body-large);
-    }
-    .setting-item .si-sub {
-      font: var(--md-sys-typescale-body-small);
-      color: var(--md-sys-color-on-surface-variant);
-      margin-top: 2px;
-    }
-    .setting-item .si-trailing {
-      flex-shrink: 0;
-    }
-
-    /* Material 3 Switch */
-    .m3-switch {
-      width: 52px;
-      height: 32px;
-      border-radius: 16px;
-      background: var(--md-sys-color-surface-container-highest);
-      border: 2px solid var(--md-sys-color-outline);
-      position: relative;
-      transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-    }
-    .m3-switch::after {
-      content: '';
-      width: 16px;
-      height: 16px;
-      border-radius: var(--md-sys-shape-full);
-      background: var(--md-sys-color-outline);
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
-    }
-    .m3-switch.on {
-      background: var(--md-sys-color-primary);
-      border-color: var(--md-sys-color-primary);
-    }
-    .m3-switch.on::after {
-      width: 24px;
-      height: 24px;
-      top: 2px;
-      left: 24px;
-      background: var(--md-sys-color-on-primary);
-    }
-
-    .device-card {
-      margin: 0 16px;
-      padding: 16px;
-      background: var(--md-sys-color-surface-container);
-      border-radius: var(--md-sys-shape-large);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .device-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--md-sys-shape-full);
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      display: grid;
-      place-items: center;
-    }
-    .device-info { flex: 1; }
-    .device-name {
-      font: var(--md-sys-typescale-title-medium);
-      font-weight: 600;
-    }
-    .device-role {
-      font: var(--md-sys-typescale-body-small);
-      color: var(--md-sys-color-on-surface-variant);
-    }
-    .device-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      font: var(--md-sys-typescale-label-small);
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4CAF50;
-    }
-
-    .sync-devices {
-      margin: 12px 16px 0;
-    }
-    .sync-device-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--md-sys-color-outline-variant);
-    }
-    .sync-device-item:last-child { border-bottom: 0; }
-    .sd-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--md-sys-shape-full);
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .sd-info { flex: 1; }
-    .sd-name { font: var(--md-sys-typescale-body-medium); font-weight: 500; }
-    .sd-status { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>সেটিংস — Grocery Stock Keeper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{'bn':['"Hind Siliguri"','sans-serif']},colors:{brand:{DEFAULT:'#0f766e',light:'#ccfbf1',dark:'#0d5f59'},danger:'#dc2626'}}}}</script>
+    <style>body{font-family:'Hind Siliguri',sans-serif;background:#f3f4f6}.mobile-screen{width:360px;min-height:740px;background:#f9fafb;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.12);overflow-y:auto;position:relative;border:8px solid #fff;display:flex;flex-direction:column;margin:0 auto}.mobile-screen::-webkit-scrollbar{display:none}.status-bar{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;font-weight:600}</style>
 </head>
-<body>
-  <div class="scaffold">
-    <!-- AppBar -->
-    <div class="app-bar">
-      <div class="leading" onclick="location.href='01-dashboard.html'">
-        <span class="material-symbols-rounded">arrow_back</span>
-      </div>
-      <div class="title-section">
-        <div class="title bn">সেটিংস</div>
-      </div>
+<body class="p-4 font-bn">
+    <div class="mobile-screen">
+        <!-- Profile Header -->
+        <div class="bg-brand text-white rounded-b-3xl pb-6 shadow-md relative z-10">
+            <div class="status-bar text-white pt-2"><span>৯:৪১</span><div class="flex gap-1 items-center"><i class="fas fa-signal text-[10px]"></i><i class="fas fa-wifi text-[10px]"></i><i class="fas fa-battery-full text-[10px]"></i></div></div>
+            <div class="flex items-center px-4 py-2.5">
+                <a href="01-dashboard.html"><i class="fas fa-arrow-left text-white"></i></a>
+                <h2 class="flex-1 text-center text-base font-bold">সেটিংস</h2>
+                <div class="w-5"></div>
+            </div>
+            <div class="flex flex-col items-center mt-2">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-2xl font-bold border-2 border-white/50">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3 class="text-base font-bold mt-2">হাসান স্টোর</h3>
+                <p class="text-xs opacity-80">মোঃ হাসান · হোস্ট ডিভাইস</p>
+            </div>
+        </div>
+
+        <div class="flex-1 px-4 py-3 pb-24 space-y-3">
+            <!-- Connected devices -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-3">
+                <h4 class="text-[11px] font-bold text-gray-400 uppercase mb-2">সংযুক্ত ডিভাইস (৩)</h4>
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center text-xs font-bold">H</div>
+                        <div class="flex-1"><p class="text-sm font-medium text-gray-800">আপনি (Manager)</p><p class="text-[10px] text-gray-400">হোস্ট · অনলাইন</p></div>
+                        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs font-bold">A</div>
+                        <div class="flex-1"><p class="text-sm font-medium text-gray-800">Asha (Counter 1)</p><p class="text-[10px] text-gray-400">অনলাইন · ২ মি. আগে সিঙ্ক</p></div>
+                        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center text-xs font-bold">R</div>
+                        <div class="flex-1"><p class="text-sm font-medium text-gray-800">Rahim (Counter 2)</p><p class="text-[10px] text-gray-400">অফলাইন · ২ ঘণ্টা আগে</p></div>
+                        <div class="w-2 h-2 rounded-full bg-gray-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sync settings -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-2">
+                <h4 class="text-[11px] font-bold text-gray-400 uppercase px-3 py-2">সিঙ্ক ও সংযোগ</h4>
+                <div class="flex items-center justify-between p-3 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 text-brand flex items-center justify-center"><i class="fas fa-wifi text-sm"></i></div>
+                        <div><span class="text-sm font-medium text-gray-800 block">হোস্ট মোড</span><span class="text-[10px] text-gray-500">এই ফোন সার্ভার</span></div>
+                    </div>
+                    <div class="w-10 h-5 bg-brand rounded-full relative"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div></div>
+                </div>
+                <div class="flex items-center justify-between p-3 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center"><i class="fas fa-qrcode text-sm"></i></div>
+                        <div><span class="text-sm font-medium text-gray-800 block">শেয়ার কোড</span><span class="text-[10px] text-gray-500">482-913</span></div>
+                    </div>
+                    <i class="fas fa-copy text-gray-400 text-sm"></i>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-green-50 text-green-600 flex items-center justify-center"><i class="fas fa-sync text-sm"></i></div>
+                        <div><span class="text-sm font-medium text-gray-800 block">অটো সিঙ্ক</span><span class="text-[10px] text-gray-500">WiFi তে স্বয়ংক্রিয়</span></div>
+                    </div>
+                    <div class="w-10 h-5 bg-brand rounded-full relative"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div></div>
+                </div>
+            </div>
+
+            <!-- General -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-2">
+                <h4 class="text-[11px] font-bold text-gray-400 uppercase px-3 py-2">সাধারণ</h4>
+                <div class="flex items-center justify-between p-3 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center"><i class="fas fa-language text-sm"></i></div>
+                        <div><span class="text-sm font-medium text-gray-800 block">ভাষা</span><span class="text-[10px] text-gray-500">বাংলা নির্বাচিত</span></div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+                <div class="flex items-center justify-between p-3 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center"><i class="fas fa-bell text-sm"></i></div>
+                        <span class="text-sm font-medium text-gray-800">নোটিফিকেশন</span>
+                    </div>
+                    <div class="w-10 h-5 bg-brand rounded-full relative"><div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div></div>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center"><i class="fas fa-moon text-sm"></i></div>
+                        <span class="text-sm font-medium text-gray-800">ডার্ক মোড</span>
+                    </div>
+                    <div class="w-10 h-5 bg-gray-300 rounded-full relative"><div class="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5 shadow-sm"></div></div>
+                </div>
+            </div>
+
+            <!-- Data -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-2">
+                <h4 class="text-[11px] font-bold text-gray-400 uppercase px-3 py-2">ডাটা</h4>
+                <div class="flex items-center justify-between p-3 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-teal-50 text-brand flex items-center justify-center"><i class="fas fa-cloud-upload-alt text-sm"></i></div>
+                        <div><span class="text-sm font-medium text-gray-800 block">ব্যাকআপ</span><span class="text-[10px] text-gray-500">শেষ: আজ ১০:৩০</span></div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+                <div class="flex items-center justify-between p-3 border-b border-gray-50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center"><i class="fas fa-database text-sm"></i></div>
+                        <div><span class="text-sm font-medium text-gray-800 block">স্টোরেজ</span><span class="text-[10px] text-gray-500">১২.৪ MB / ৫০ MB</span></div>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-green-50 text-green-600 flex items-center justify-center"><i class="fas fa-file-excel text-sm"></i></div>
+                        <span class="text-sm font-medium text-gray-800">Excel এক্সপোর্ট</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <p class="text-center text-[10px] text-gray-400 pt-2">Grocery Stock Keeper v1.0.0 (beta)</p>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="absolute bottom-0 w-full bg-white border-t border-gray-200 flex justify-between items-center px-6 py-2 text-[10px] text-gray-400 z-50">
+            <a href="01-dashboard.html" class="flex flex-col items-center gap-1"><i class="fas fa-home text-lg"></i> হোম</a>
+            <a href="02-products.html" class="flex flex-col items-center gap-1"><i class="fas fa-boxes-stacked text-lg"></i> পণ্য</a>
+            <div class="relative w-12 h-10"></div>
+            <a href="06-reports.html" class="flex flex-col items-center gap-1"><i class="fas fa-chart-pie text-lg"></i> রিপোর্ট</a>
+            <a href="07-settings.html" class="flex flex-col items-center gap-1 text-brand"><i class="fas fa-cog text-lg"></i> সেটিংস</a>
+            <a href="05-purchase.html" class="absolute left-1/2 -translate-x-1/2 -top-6 bg-brand text-white w-14 h-14 rounded-full flex justify-center items-center text-2xl shadow-[0_4px_12px_rgba(15,118,110,0.4)] border-4 border-white">+</a>
+        </div>
     </div>
-
-    <div class="body" style="padding-top: 0;">
-      <!-- Device identity -->
-      <div class="device-card">
-        <div class="device-avatar">
-          <span class="material-symbols-rounded" style="font-size:28px;">phone_android</span>
-        </div>
-        <div class="device-info">
-          <div class="device-name bn">Manager এর ফোন</div>
-          <div class="device-role bn">হোস্ট মোড · সার্ভার চালু</div>
-          <div class="device-status">
-            <span class="status-dot"></span>
-            <span style="color:#2E7D32;" class="bn">৩ ডিভাইস সংযুক্ত</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Connected devices -->
-      <div class="section-header px-16 bn">সংযুক্ত ডিভাইস</div>
-      <div class="sync-devices">
-        <div class="sync-device-item">
-          <div class="sd-avatar">A</div>
-          <div class="sd-info">
-            <div class="sd-name">Asha (Counter 1)</div>
-            <div class="sd-status bn">অনলাইন · শেষ সিঙ্ক ২ মিনিট আগে</div>
-          </div>
-          <span class="status-dot"></span>
-        </div>
-        <div class="sync-device-item">
-          <div class="sd-avatar">R</div>
-          <div class="sd-info">
-            <div class="sd-name">Rahim (Counter 2)</div>
-            <div class="sd-status bn">অনলাইন · শেষ সিঙ্ক ৫ মিনিট আগে</div>
-          </div>
-          <span class="status-dot"></span>
-        </div>
-        <div class="sync-device-item">
-          <div class="sd-avatar">K</div>
-          <div class="sd-info">
-            <div class="sd-name">Karim (Stock helper)</div>
-            <div class="sd-status bn">অফলাইন · শেষ দেখা ২ ঘণ্টা আগে</div>
-          </div>
-          <span class="status-dot" style="background:#9E9E9E;"></span>
-        </div>
-      </div>
-
-      <!-- General settings -->
-      <div class="settings-group">
-        <div class="settings-group-title bn">সাধারণ</div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">language</span>
-          <div class="si-content">
-            <div class="si-title bn">ভাষা</div>
-            <div class="si-sub bn">বাংলা</div>
-          </div>
-          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
-        </div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">dark_mode</span>
-          <div class="si-content">
-            <div class="si-title bn">ডার্ক মোড</div>
-            <div class="si-sub bn">বন্ধ</div>
-          </div>
-          <div class="m3-switch si-trailing"></div>
-        </div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">notifications</span>
-          <div class="si-content">
-            <div class="si-title bn">নোটিফিকেশন</div>
-            <div class="si-sub bn">কম স্টক সতর্কতা</div>
-          </div>
-          <div class="m3-switch on si-trailing"></div>
-        </div>
-      </div>
-
-      <!-- Sync settings -->
-      <div class="settings-group">
-        <div class="settings-group-title bn">সিঙ্ক ও সংযোগ</div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">wifi</span>
-          <div class="si-content">
-            <div class="si-title bn">হোস্ট মোড</div>
-            <div class="si-sub bn">এই ডিভাইস অন্যদের জন্য সার্ভার</div>
-          </div>
-          <div class="m3-switch on si-trailing"></div>
-        </div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">qr_code_2</span>
-          <div class="si-content">
-            <div class="si-title bn">শেয়ার কোড</div>
-            <div class="si-sub">482-913</div>
-          </div>
-          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">content_copy</span>
-        </div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">sync</span>
-          <div class="si-content">
-            <div class="si-title bn">অটো সিঙ্ক</div>
-            <div class="si-sub bn">WiFi তে থাকলে স্বয়ংক্রিয় সিঙ্ক</div>
-          </div>
-          <div class="m3-switch on si-trailing"></div>
-        </div>
-      </div>
-
-      <!-- Data -->
-      <div class="settings-group">
-        <div class="settings-group-title bn">ডাটা</div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">backup</span>
-          <div class="si-content">
-            <div class="si-title bn">ব্যাকআপ</div>
-            <div class="si-sub bn">শেষ ব্যাকআপ: আজ সকাল ১০:৩০</div>
-          </div>
-          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
-        </div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">storage</span>
-          <div class="si-content">
-            <div class="si-title bn">স্টোরেজ</div>
-            <div class="si-sub bn">১২.৪ MB / ৫০ MB ব্যবহৃত</div>
-          </div>
-          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
-        </div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">file_download</span>
-          <div class="si-content">
-            <div class="si-title bn">এক্সপোর্ট</div>
-            <div class="si-sub bn">Excel/CSV তে ডাউনলোড</div>
-          </div>
-          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
-        </div>
-      </div>
-
-      <!-- About -->
-      <div class="settings-group">
-        <div class="settings-group-title bn">অ্যাপ সম্পর্কে</div>
-
-        <div class="setting-item">
-          <span class="material-symbols-rounded si-icon">info</span>
-          <div class="si-content">
-            <div class="si-title">Grocery Stock Keeper</div>
-            <div class="si-sub">v1.0.0 (beta)</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="height: 16px;"></div>
-    </div>
-
-    <!-- Bottom Navigation -->
-    <nav class="nav-bar">
-      <button class="nav-item" onclick="location.href='01-dashboard.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">home</span>
-        <span class="label bn">হোম</span>
-      </button>
-      <button class="nav-item" onclick="location.href='02-products.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">inventory_2</span>
-        <span class="label bn">পণ্য</span>
-      </button>
-      <button class="nav-item" onclick="location.href='05-purchase.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">local_shipping</span>
-        <span class="label bn">ক্রয়</span>
-      </button>
-      <button class="nav-item" onclick="location.href='06-reports.html'">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon">bar_chart</span>
-        <span class="label bn">রিপোর্ট</span>
-      </button>
-      <button class="nav-item active">
-        <span class="indicator"></span>
-        <span class="material-symbols-rounded icon filled">settings</span>
-        <span class="label bn">সেটিংস</span>
-      </button>
-    </nav>
-  </div>
 </body>
 </html>
