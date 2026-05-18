@@ -16,6 +16,7 @@ export function Products() {
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<TabType>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [selectedManufacturer, setSelectedManufacturer] = useState<string>("");
 
   useEffect(() => {
     loadData();
@@ -56,12 +57,22 @@ export function Products() {
       result = result.filter((p) => p.category === selectedCategory);
     }
 
+    // Manufacturer filter
+    if (activeTab === "manufacturer" && selectedManufacturer) {
+      result = result.filter((p) => p.manufacturer === selectedManufacturer);
+    }
+
     return result;
-  }, [products, search, activeTab, selectedCategory, fuse]);
+  }, [products, search, activeTab, selectedCategory, selectedManufacturer, fuse]);
 
   const categories = useMemo(() => {
     const cats = new Set(products.map((p) => p.category));
     return [...cats];
+  }, [products]);
+
+  const manufacturers = useMemo(() => {
+    const mfrs = new Set(products.map((p) => p.manufacturer));
+    return [...mfrs];
   }, [products]);
 
   const tabs: { key: TabType; label: string }[] = [
@@ -105,6 +116,7 @@ export function Products() {
               onClick={() => {
                 setActiveTab(tab.key);
                 setSelectedCategory("");
+                setSelectedManufacturer("");
               }}
               className={`flex-1 py-2 text-xs font-medium rounded-md transition-colors ${
                 activeTab === tab.key ? "bg-white text-brand shadow-sm" : "text-gray-500"
@@ -131,6 +143,27 @@ export function Products() {
                 }`}
               >
                 {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Manufacturer chips */}
+      {activeTab === "manufacturer" && (
+        <div className="px-4 pt-3 overflow-x-auto">
+          <div className="flex gap-2 pb-1">
+            {manufacturers.map((mfr) => (
+              <button
+                key={mfr}
+                onClick={() => setSelectedManufacturer(mfr === selectedManufacturer ? "" : mfr)}
+                className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                  selectedManufacturer === mfr
+                    ? "bg-brand text-white border-brand"
+                    : "bg-white text-gray-600 border-gray-200"
+                }`}
+              >
+                {mfr}
               </button>
             ))}
           </div>

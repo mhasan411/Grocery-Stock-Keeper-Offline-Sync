@@ -120,3 +120,21 @@ export const defaultUnits: { value: Unit; label: string }[] = [
 export function unitLabel(u: Unit): string {
   return defaultUnits.find(x => x.value === u)?.label ?? u;
 }
+
+export interface AppUser {
+  _id: string;
+  type: "user";
+  name: string;
+  role: "manager" | "cashier";
+  pin?: string;
+  permissions: {
+    canAddProduct: boolean;
+    canEditProduct: boolean;
+    canDeleteProduct: boolean;
+    canPurchase: boolean;
+    canCount: boolean;
+    canViewReports: boolean;
+  };
+  createdAt: string;
+  active: boolean;
+}

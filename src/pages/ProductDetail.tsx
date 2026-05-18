@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { getProduct, computeStockLevel, getPurchasesForProduct, deleteProduct } from "@/db";
+import { getProduct, computeStockLevel, getPurchasesForProduct, deleteProduct, saveAdjustment } from "@/db";
 import type { Product, StockLevel, Purchase } from "@/types";
 import { unitLabel } from "@/types";
 
@@ -12,6 +12,10 @@ export function ProductDetail() {
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [loading, setLoading] = useState(true);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showAdjustment, setShowAdjustment] = useState(false);
+  const [adjReason, setAdjReason] = useState<"wastage" | "expired" | "damaged" | "correction" | "other">("wastage");
+  const [adjQty, setAdjQty] = useState<number>(0);
+  const [adjNote, setAdjNote] = useState("");
 
   useEffect(() => {
     if (id) loadData(id);
@@ -166,6 +170,80 @@ export function ProductDetail() {
             <i className="fa-solid fa-truck"></i>
             ক্রয় যোগ
           </button>
+        </div>
+
+        {/* Stock Adjustment */}
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-semibold text-gray-700">স্টক সমন্বয়</h3>
+            <button
+              onClick={() => setShowAdjustment(!showAdjustment)}
+              className="text-xs bg-brand/10 text-brand px-3 py-1.5 rounded-lg font-medium"
+            >
+              {showAdjustment ? "বাতিল" : "সমন্বয় করুন"}
+            </button>
+          </div>
+          {showAdjustment && (
+            <div className="space-y-3">
+              <div>
+                <label className="text-xs text-gray-500 mb-1 block">কারণ</label>
+                <select
+                  value={adjReason}
+                  onChange={(e) => setAdjReason(e.target.value as typeof adjReason)}
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700 bg-white"
+                >
+                  <option value="wastage">অপচয়</option>
+                  <option value="expired">মেয়াদ উত্তীর্ণ</option>
+                  <option value="damaged">নষ্ট/ভাঙ্গা</option>
+                  <option value="correction">সংশোধন</option>
+                  <option value="other">অন্যান্য</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-xs text-gray-500 mb-1 block">পরিমাণ (ঋণাত্মক = কমানো)</label>
+                <input
+                  type="number"
+                  value={adjQty}
+                  onChange={(e) => setAdjQty(Number(e.target.value))}
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700"
+                  placeholder="যেমন: -5"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-gray-500 mb-1 block">নোট</label>
+                <input
+                  type="text"
+                  value={adjNote}
+                  onChange={(e) => setAdjNote(e.target.value)}
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700"
+                  placeholder="ঐচ্ছিক নোট..."
+                />
+              </div>
+              <button
+                onClick={async () => {
+                  if (!id || adjQty === 0) return;
+                  try {
+                    await saveAdjustment({
+                      productId: id,
+                      delta: adjQty,
+                      reason: adjReason,
+                      note: adjNote || undefined,
+                      createdBy: "Manager",
+                    });
+                    setShowAdjustment(false);
+                    setAdjQty(0);
+                    setAdjNote("");
+                    await loadData(id);
+                  } catch (e) {
+                    console.error("Adjustment error:", e);
+                  }
+                }}
+                className="w-full bg-brand text-white py-2.5 rounded-lg text-sm font-medium active:opacity-90"
+              >
+                সমন্বয় সংরক্ষণ করুন
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Details */}

@@ -1,6 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import { ulid } from "ulid";
-import type { Product, Purchase, StockCount, StockAdjustment, AppSettings, StockLevel } from "./types";
+import type { Product, Purchase, StockCount, StockAdjustment, AppSettings, StockLevel, AppUser } from "./types";
 
 // =========================================================
 // Database schema (Dexie = IndexedDB wrapper)
@@ -11,6 +11,7 @@ class GroceryDB extends Dexie {
   stockcounts!: Table<StockCount, string>;
   adjustments!: Table<StockAdjustment, string>;
   settings!: Table<AppSettings, string>;
+  users!: Table<AppUser, string>;
 
   constructor() {
     super("grocery-stock-keeper");
@@ -20,6 +21,14 @@ class GroceryDB extends Dexie {
       stockcounts: "_id, productId, period, countedAt",
       adjustments: "_id, productId, createdAt",
       settings: "_id",
+    });
+    this.version(2).stores({
+      products: "_id, category, manufacturer, updatedAt",
+      purchases: "_id, productId, date, createdAt",
+      stockcounts: "_id, productId, period, countedAt",
+      adjustments: "_id, productId, createdAt",
+      settings: "_id",
+      users: "_id, role, active",
     });
   }
 }
@@ -212,3 +221,25 @@ export async function computeAllStockLevels(): Promise<Map<string, StockLevel>> 
 }
 
 export { db };
+
+// =========================================================
+// Users
+// =========================================================
+export async function getAllUsers(): Promise<AppUser[]> {
+  return db.users.toArray();
+}
+
+export async function saveUser(input: Omit<AppUser, "_id" | "type" | "createdAt"> & { _id?: string }): Promise<AppUser> {
+  const doc: AppUser = {
+    ...input,
+    _id: input._id || generateId("user"),
+    type: "user",
+    createdAt: new Date().toISOString(),
+  };
+  await db.users.put(doc);
+  return doc;
+}
+
+export async function deleteUser(id: string): Promise<void> {
+  await db.users.delete(id);
+}
