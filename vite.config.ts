@@ -2,8 +2,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-export default defineConfig(({ command }) => ({
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
   base: "./",
   plugins: [
     react(),
@@ -20,12 +23,11 @@ export default defineConfig(({ command }) => ({
         start_url: ".",
         scope: ".",
         icons: [
-          { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
-          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          { src: "favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }
         ]
       }
     })
   ],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   server: { host: true, port: 5173 }
-}));
+});
