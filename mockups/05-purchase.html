@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>পণ্য ক্রয় — Grocery Stock Keeper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{'bn':['"Hind Siliguri"','sans-serif']},colors:{brand:{DEFAULT:'#0f766e',light:'#ccfbf1',dark:'#0d5f59'},danger:'#dc2626'}}}}</script>
+    <style>body{font-family:'Hind Siliguri',sans-serif;background:#f3f4f6}.mobile-screen{width:360px;min-height:740px;background:#f9fafb;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.12);overflow-y:auto;position:relative;border:8px solid #fff;display:flex;flex-direction:column;margin:0 auto}.mobile-screen::-webkit-scrollbar{display:none}.status-bar{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;font-weight:600}</style>
+</head>
+<body class="p-4 font-bn">
+    <div class="mobile-screen">
+        <div class="bg-brand text-white border-b border-brand-dark">
+            <div class="status-bar text-white pt-2"><span>৯:৪১</span><div class="flex gap-1 items-center"><i class="fas fa-signal text-[10px]"></i><i class="fas fa-wifi text-[10px]"></i><i class="fas fa-battery-full text-[10px]"></i></div></div>
+            <div class="flex items-center px-4 py-2.5">
+                <a href="01-dashboard.html"><i class="fas fa-arrow-left text-white"></i></a>
+                <h2 class="flex-1 text-center text-base font-bold">পণ্য ক্রয় (মাল এসেছে)</h2>
+                <i class="fas fa-history text-white/80 text-sm"></i>
+            </div>
+        </div>
+
+        <div class="flex-1 px-4 py-3 pb-24 space-y-4">
+            <!-- Month summary -->
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex justify-around text-center">
+                <div>
+                    <p class="text-xl font-bold text-gray-800">৩৭</p>
+                    <p class="text-[10px] text-gray-500">ক্রয় এন্ট্রি</p>
+                </div>
+                <div class="w-px bg-gray-200"></div>
+                <div>
+                    <p class="text-xl font-bold text-brand">৳১.২ লাখ</p>
+                    <p class="text-[10px] text-gray-500">মোট ক্রয়</p>
+                </div>
+                <div class="w-px bg-gray-200"></div>
+                <div>
+                    <p class="text-xl font-bold text-gray-800">৫</p>
+                    <p class="text-[10px] text-gray-500">সাপ্লায়ার</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3">
+                <div class="flex items-center gap-2 mb-1">
+                    <i class="fas fa-plus-circle text-brand"></i>
+                    <span class="text-sm font-bold text-gray-800">নতুন ক্রয় এন্ট্রি</span>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-medium text-gray-500 mb-1">পণ্য</label>
+                    <input type="text" value="মিনিকেট চাল (২৫ কেজি)" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-500 mb-1">পরিমাণ</label>
+                        <input type="number" value="20" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-brand">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-gray-500 mb-1">একক মূল্য (৳)</label>
+                        <input type="number" value="1820" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-brand">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-medium text-gray-500 mb-1">সাপ্লায়ার</label>
+                    <input type="text" value="করিম এন্টারপ্রাইজ" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-medium text-gray-500 mb-1">তারিখ</label>
+                    <div class="relative">
+                        <input type="text" value="১৮ মে, ২০২৬" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand">
+                        <i class="far fa-calendar-alt absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
+                    <span class="text-sm text-gray-600">মোট</span>
+                    <span class="text-lg font-bold text-brand">৳ ৩৬,৪০০</span>
+                </div>
+
+                <button class="w-full bg-brand text-white py-3 rounded-xl text-sm font-bold shadow-lg shadow-brand/20 flex items-center justify-center gap-2">
+                    <i class="fas fa-save"></i> ক্রয় সংরক্ষণ
+                </button>
+            </div>
+
+            <!-- Recent purchases -->
+            <div class="flex justify-between items-center">
+                <h4 class="text-sm font-bold text-gray-800">সাম্প্রতিক ক্রয়</h4>
+                <span class="text-[11px] text-gray-400">আজ — ১৮ মে ২০২৬</span>
+            </div>
+
+            <div class="space-y-2">
+                <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center text-lg shrink-0">🍚</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-gray-800 truncate">মিনিকেট চাল (২৫ কেজি)</p>
+                        <p class="text-[11px] text-gray-400">City Group · করিম এন্টারপ্রাইজ</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-sm font-bold text-gray-800">৳৩৬,৪০০</p>
+                        <p class="text-[10px] text-gray-400">২০ বস্তা</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-lg shrink-0">🧼</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-gray-800 truncate">Lux সাবান (বড়)</p>
+                        <p class="text-[11px] text-gray-400">Unilever · Golden Trade</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-sm font-bold text-gray-800">৳২,১৬০</p>
+                        <p class="text-[10px] text-gray-400">৪৮ পিস</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center">
+                <span class="text-[11px] text-gray-400">গতকাল — ১৭ মে ২০২৬</span>
+            </div>
+            <div class="space-y-2">
+                <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-lg shrink-0">🛢️</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-gray-800 truncate">সয়াবিন তেল (৫ লিটার)</p>
+                        <p class="text-[11px] text-gray-400">Teer · Rahim & Sons</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-sm font-bold text-gray-800">৳১৫,৩০০</p>
+                        <p class="text-[10px] text-gray-400">১০ বোতল</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="absolute bottom-0 w-full bg-white border-t border-gray-200 flex justify-between items-center px-6 py-2 text-[10px] text-gray-400 z-50">
+            <a href="01-dashboard.html" class="flex flex-col items-center gap-1"><i class="fas fa-home text-lg"></i> হোম</a>
+            <a href="02-products.html" class="flex flex-col items-center gap-1"><i class="fas fa-boxes-stacked text-lg"></i> পণ্য</a>
+            <div class="relative w-12 h-10"></div>
+            <a href="06-reports.html" class="flex flex-col items-center gap-1"><i class="fas fa-chart-pie text-lg"></i> রিপোর্ট</a>
+            <a href="07-settings.html" class="flex flex-col items-center gap-1"><i class="fas fa-cog text-lg"></i> সেটিংস</a>
+            <a href="05-purchase.html" class="absolute left-1/2 -translate-x-1/2 -top-6 bg-brand text-white w-14 h-14 rounded-full flex justify-center items-center text-2xl shadow-[0_4px_12px_rgba(15,118,110,0.4)] border-4 border-white">+</a>
+        </div>
+    </div>
+</body>
+</html>

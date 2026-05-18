@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Stock Keeper — UI Mockups</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{'bn':['"Hind Siliguri"','sans-serif']},colors:{brand:{DEFAULT:'#0f766e',light:'#ccfbf1'}}}}}</script>
+    <style>body{font-family:'Hind Siliguri',sans-serif}</style>
+</head>
+<body class="bg-gray-100 p-6 font-bn">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-800">📦 Grocery Stock Keeper</h1>
+            <p class="text-gray-500 text-sm mt-1">UI/UX Mockups — মোবাইলে দেখুন সেরা অভিজ্ঞতার জন্য</p>
+            <div class="mt-3 inline-block bg-brand/10 text-brand px-4 py-2 rounded-lg text-xs font-medium">
+                <i class="fas fa-info-circle mr-1"></i> এগুলো শুধু design preview — functional app পরবর্তী ধাপে
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <a href="01-dashboard.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center shrink-0"><i class="fas fa-home text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">১. ড্যাশবোর্ড / হোম</p>
+                    <p class="text-[11px] text-gray-500">Stats, Quick Actions, Activity, Monthly P&L</p>
+                </div>
+            </a>
+            <a href="02-products.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-boxes-stacked text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">২. পণ্য তালিকা</p>
+                    <p class="text-[11px] text-gray-500">Search, Category tabs, Filter, Product list</p>
+                </div>
+            </a>
+            <a href="03-product-detail.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-receipt text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">৩. পণ্যের বিস্তারিত</p>
+                    <p class="text-[11px] text-gray-500">3 Prices, Margin, Stock info, History</p>
+                </div>
+            </a>
+            <a href="04-stock-count.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-clipboard-check text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">৪. মাসিক স্টক গণনা</p>
+                    <p class="text-[11px] text-gray-500">Progress, Assignment, Count input, Discrepancy</p>
+                </div>
+            </a>
+            <a href="05-purchase.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center shrink-0"><i class="fas fa-truck text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">৫. পণ্য ক্রয় (মাল এসেছে)</p>
+                    <p class="text-[11px] text-gray-500">Entry form, Total calc, Purchase history</p>
+                </div>
+            </a>
+            <a href="06-reports.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0"><i class="fas fa-chart-pie text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">৬. রিপোর্ট (লাভ/ক্ষতি)</p>
+                    <p class="text-[11px] text-gray-500">Monthly P&L, Category, Wastage</p>
+                </div>
+            </a>
+            <a href="07-settings.html" class="block bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-gray-700 text-white flex items-center justify-center shrink-0"><i class="fas fa-cog text-lg"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">৭. সেটিংস</p>
+                    <p class="text-[11px] text-gray-500">Device, Sync, Connected devices, Backup</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

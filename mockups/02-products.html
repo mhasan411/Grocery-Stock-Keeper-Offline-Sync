@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>পণ্য তালিকা — Grocery Stock Keeper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'bn': ['"Hind Siliguri"', 'sans-serif'] },
+                    colors: {
+                        brand: { DEFAULT: '#0f766e', light: '#ccfbf1', dark: '#0d5f59', soft: '#f0fdfa' },
+                        danger: '#dc2626',
+                        warn: '#d97706',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Hind Siliguri', sans-serif; background: #f3f4f6; }
+        .mobile-screen {
+            width: 360px; min-height: 740px; background: #f9fafb;
+            border-radius: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            overflow-y: auto; position: relative; border: 8px solid #fff;
+            display: flex; flex-direction: column; margin: 0 auto;
+        }
+        .mobile-screen::-webkit-scrollbar { display: none; }
+        .status-bar {
+            height: 24px; display: flex; justify-content: space-between;
+            align-items: center; padding: 0 16px; font-size: 11px; font-weight: 600;
+        }
+    </style>
+</head>
+<body class="p-4 font-bn">
+    <div class="mobile-screen">
+        <!-- Header -->
+        <div class="bg-white border-b border-gray-100 relative z-10">
+            <div class="status-bar text-gray-800 pt-2">
+                <span>৯:৪১</span>
+                <div class="flex gap-1 items-center">
+                    <i class="fas fa-signal text-[10px]"></i>
+                    <i class="fas fa-wifi text-[10px]"></i>
+                    <i class="fas fa-battery-full text-[10px]"></i>
+                </div>
+            </div>
+            <div class="flex items-center px-4 py-2.5">
+                <a href="01-dashboard.html"><i class="fas fa-arrow-left text-gray-600"></i></a>
+                <h2 class="flex-1 text-center text-base font-bold text-gray-800">সব পণ্য</h2>
+                <i class="fas fa-filter text-gray-500 text-sm"></i>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="px-4 py-3 bg-white">
+            <div class="relative">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input type="text" placeholder="পণ্য খুঁজুন... (বাংলা/English/Banglish)" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-2.5 pl-9 pr-10 text-sm focus:outline-none focus:border-brand">
+                <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-brand text-white w-8 h-8 rounded-full flex items-center justify-center">
+                    <i class="fas fa-microphone text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex bg-white border-b border-gray-100 px-4">
+            <button class="flex-1 text-center py-2.5 border-b-2 border-brand text-brand font-bold text-sm">ক্যাটাগরি</button>
+            <button class="flex-1 text-center py-2.5 text-gray-400 font-medium text-sm">কোম্পানি</button>
+            <button class="flex-1 text-center py-2.5 text-gray-400 font-medium text-sm">সব</button>
+        </div>
+
+        <!-- Category Chips -->
+        <div class="flex gap-2 px-4 py-3 overflow-x-auto" style="scrollbar-width:none;">
+            <button class="shrink-0 bg-brand text-white px-3 py-1.5 rounded-full text-[11px] font-semibold">সব (৪৮৭)</button>
+            <button class="shrink-0 bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full text-[11px] font-medium">চাল ও ডাল</button>
+            <button class="shrink-0 bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full text-[11px] font-medium">তেল ও ঘি</button>
+            <button class="shrink-0 bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full text-[11px] font-medium">মসলা</button>
+            <button class="shrink-0 bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full text-[11px] font-medium">প্রসাধনী</button>
+            <button class="shrink-0 bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full text-[11px] font-medium">পানীয়</button>
+        </div>
+
+        <!-- Product Count -->
+        <div class="px-4 pb-1">
+            <p class="text-[11px] text-gray-400 font-medium">৪৮৭ টি পণ্য</p>
+        </div>
+
+        <!-- Product List -->
+        <div class="flex-1 px-4 pb-24 space-y-2.5">
+            <!-- Item 1 -->
+            <a href="03-product-detail.html" class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3 block">
+                <div class="w-11 h-11 rounded-full bg-teal-50 flex items-center justify-center text-xl shrink-0">🍚</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">মিনিকেট চাল (২৫ কেজি)</p>
+                    <p class="text-[11px] text-gray-400">City Group · চাল ও ডাল</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">৪৪</p>
+                    <p class="text-[10px] text-gray-400">বস্তা</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </a>
+
+            <!-- Item 2 -->
+            <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-teal-50 flex items-center justify-center text-xl shrink-0">🍚</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">নাজিরশাইল চাল (২৫ কেজি)</p>
+                    <p class="text-[11px] text-gray-400">ACI · চাল ও ডাল</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">২২</p>
+                    <p class="text-[10px] text-gray-400">বস্তা</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 3 - LOW STOCK -->
+            <div class="bg-white rounded-xl p-3 border border-red-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-orange-50 flex items-center justify-center text-xl shrink-0">🟠</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">মসুর ডাল</p>
+                    <p class="text-[11px] text-gray-400">Pran · চাল ও ডাল</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-danger">৬</p>
+                    <p class="text-[10px] text-danger font-medium">কম!</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-amber-50 flex items-center justify-center text-xl shrink-0">🛢️</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">সয়াবিন তেল (৫ লিটার)</p>
+                    <p class="text-[11px] text-gray-400">Teer · তেল ও ঘি</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">১৮</p>
+                    <p class="text-[10px] text-gray-400">বোতল</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 5 - LOW -->
+            <div class="bg-white rounded-xl p-3 border border-red-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-red-50 flex items-center justify-center text-xl shrink-0">🌶️</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">কাঁচা মরিচ</p>
+                    <p class="text-[11px] text-gray-400">লোকাল · শাকসবজি</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-danger">১.৫</p>
+                    <p class="text-[10px] text-danger font-medium">কম!</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-yellow-50 flex items-center justify-center text-xl shrink-0">🧅</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">পেঁয়াজ (দেশি)</p>
+                    <p class="text-[11px] text-gray-400">লোকাল · শাকসবজি</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">২৫</p>
+                    <p class="text-[10px] text-gray-400">কেজি</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center text-xl shrink-0">🧼</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">Lux সাবান (বড়)</p>
+                    <p class="text-[11px] text-gray-400">Unilever · প্রসাধনী</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">৬০</p>
+                    <p class="text-[10px] text-gray-400">পিস</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-green-50 flex items-center justify-center text-xl shrink-0">🍵</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">Ispahani চা (৪০০ গ্রাম)</p>
+                    <p class="text-[11px] text-gray-400">Ispahani · পানীয়</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">৩৫</p>
+                    <p class="text-[10px] text-gray-400">প্যাকেট</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+
+            <!-- Item 9 -->
+            <div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-yellow-50 flex items-center justify-center text-xl shrink-0">🌾</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-800 truncate">আটা (২ কেজি প্যাকেট)</p>
+                    <p class="text-[11px] text-gray-400">Pran · চাল ও ডাল</p>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-sm font-bold text-gray-800">১৯</p>
+                    <p class="text-[10px] text-gray-400">প্যাকেট</p>
+                </div>
+                <i class="fas fa-chevron-right text-gray-300 text-[10px] shrink-0"></i>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="absolute bottom-0 w-full bg-white border-t border-gray-200 flex justify-between items-center px-6 py-2 text-[10px] text-gray-400 z-50">
+            <a href="01-dashboard.html" class="flex flex-col items-center gap-1">
+                <i class="fas fa-home text-lg"></i> হোম
+            </a>
+            <a href="02-products.html" class="flex flex-col items-center gap-1 text-brand">
+                <i class="fas fa-boxes-stacked text-lg"></i> পণ্য
+            </a>
+            <div class="relative w-12 h-10"></div>
+            <a href="06-reports.html" class="flex flex-col items-center gap-1">
+                <i class="fas fa-chart-pie text-lg"></i> রিপোর্ট
+            </a>
+            <a href="07-settings.html" class="flex flex-col items-center gap-1">
+                <i class="fas fa-cog text-lg"></i> সেটিংস
+            </a>
+            <a href="05-purchase.html" class="absolute left-1/2 -translate-x-1/2 -top-6 bg-brand text-white w-14 h-14 rounded-full flex justify-center items-center text-2xl shadow-[0_4px_12px_rgba(15,118,110,0.4)] border-4 border-white">
+                +
+            </a>
+        </div>
+    </div>
+</body>
+</html>
