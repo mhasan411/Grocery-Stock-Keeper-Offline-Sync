@@ -4,7 +4,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import path from "node:path";
 
 export default defineConfig(({ command }) => ({
-  base: command === "build" ? "/Grocery-Stock-Keeper-Offline-Sync/" : "/",
+  base: "./",
   plugins: [
     react(),
     VitePWA({

@@ -5,7 +5,7 @@ import path from "node:path";
 export default defineConfig(function (_a) {
     var command = _a.command;
     return ({
-        base: command === "build" ? "/Grocery-Stock-Keeper-Offline-Sync/" : "/",
+        base: "./",
         plugins: [
             react(),
             VitePWA({
