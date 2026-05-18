@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <title>Products — Grocery Stock Keeper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="material3.css">
+  <style>
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 24px;
+    }
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      min-height: 72px;
+      position: relative;
+    }
+    .product-item:active {
+      background: var(--md-sys-color-surface-container);
+    }
+    .product-item .p-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--md-sys-shape-medium);
+      background: var(--md-sys-color-surface-container-highest);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .product-item .p-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-item .p-name {
+      font: var(--md-sys-typescale-body-large);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-item .p-meta {
+      font: var(--md-sys-typescale-body-small);
+      color: var(--md-sys-color-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .product-item .p-stock {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .product-item .p-qty {
+      font: var(--md-sys-typescale-title-medium);
+      font-weight: 600;
+    }
+    .product-item .p-unit {
+      font: var(--md-sys-typescale-label-small);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .low-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 6px;
+      border-radius: var(--md-sys-shape-full);
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+      font: var(--md-sys-typescale-label-small);
+      margin-top: 2px;
+    }
+
+    .tab-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 5;
+      background: var(--md-sys-color-surface);
+    }
+
+    .product-count {
+      font: var(--md-sys-typescale-label-medium);
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 12px 16px 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="scaffold">
+    <!-- AppBar -->
+    <div class="app-bar">
+      <div class="leading" onclick="location.href='01-dashboard.html'">
+        <span class="material-symbols-rounded">arrow_back</span>
+      </div>
+      <div class="title-section">
+        <div class="title bn">সব পণ্য</div>
+      </div>
+      <div class="trailing">
+        <span class="material-symbols-rounded">filter_list</span>
+      </div>
+      <div class="trailing">
+        <span class="material-symbols-rounded">more_vert</span>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="body" style="padding-top: 0;">
+      <div class="search-bar" style="margin: 0 0 4px;">
+        <span class="material-symbols-rounded icon">search</span>
+        <input type="text" placeholder="পণ্য খুঁজুন..." class="bn">
+        <span class="material-symbols-rounded icon">mic</span>
+      </div>
+
+      <!-- Tabs: Category / Manufacturer -->
+      <div class="tab-bar" style="position:relative; top:auto;">
+        <button class="tab-item active"><span class="bn">ক্যাটাগরি</span></button>
+        <button class="tab-item"><span class="bn">কোম্পানি</span></button>
+        <button class="tab-item"><span class="bn">সব</span></button>
+      </div>
+
+      <!-- Category Chips -->
+      <div class="chip-row" style="padding: 8px 0;">
+        <button class="chip selected">
+          <span class="material-symbols-rounded check-icon" style="font-size:18px;">check</span>
+          <span class="bn">সব</span>
+        </button>
+        <button class="chip"><span class="bn">চাল ও ডাল</span></button>
+        <button class="chip"><span class="bn">তেল ও ঘি</span></button>
+        <button class="chip"><span class="bn">মসলা</span></button>
+        <button class="chip"><span class="bn">শাকসবজি</span></button>
+        <button class="chip"><span class="bn">প্রসাধনী</span></button>
+        <button class="chip"><span class="bn">পানীয়</span></button>
+        <button class="chip"><span class="bn">স্ন্যাকস</span></button>
+      </div>
+
+      <!-- Product count -->
+      <div class="product-count bn">৪৮৭ টি পণ্য</div>
+
+      <!-- Product List -->
+      <div class="card-elevated" style="padding: 0; overflow: hidden;">
+        <a href="03-product-detail.html" class="product-item ripple">
+          <div class="p-avatar">🍚</div>
+          <div class="p-info">
+            <div class="p-name bn">মিনিকেট চাল (২৫ কেজি)</div>
+            <div class="p-meta">
+              <span class="bn">City Group</span>
+              <span>·</span>
+              <span class="bn">চাল ও ডাল</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty">৪৪</div>
+            <div class="p-unit bn">বস্তা</div>
+          </div>
+        </a>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🍚</div>
+          <div class="p-info">
+            <div class="p-name bn">নাজিরশাইল চাল (২৫ কেজি)</div>
+            <div class="p-meta">
+              <span class="bn">ACI</span>
+              <span>·</span>
+              <span class="bn">চাল ও ডাল</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty">২২</div>
+            <div class="p-unit bn">বস্তা</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🟠</div>
+          <div class="p-info">
+            <div class="p-name bn">মসুর ডাল</div>
+            <div class="p-meta">
+              <span class="bn">Pran</span>
+              <span>·</span>
+              <span class="bn">চাল ও ডাল</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty" style="color:var(--md-sys-color-error);">৬</div>
+            <div class="p-unit bn">কেজি</div>
+            <div class="low-badge">
+              <span class="material-symbols-rounded" style="font-size:12px;">warning</span>
+              কম
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🛢️</div>
+          <div class="p-info">
+            <div class="p-name bn">সয়াবিন তেল (৫ লিটার)</div>
+            <div class="p-meta">
+              <span class="bn">Teer</span>
+              <span>·</span>
+              <span class="bn">তেল ও ঘি</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty">১৮</div>
+            <div class="p-unit bn">বোতল</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🌶️</div>
+          <div class="p-info">
+            <div class="p-name bn">কাঁচা মরিচ</div>
+            <div class="p-meta">
+              <span class="bn">লোকাল</span>
+              <span>·</span>
+              <span class="bn">শাকসবজি</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty" style="color:var(--md-sys-color-error);">১.৫</div>
+            <div class="p-unit bn">কেজি</div>
+            <div class="low-badge">
+              <span class="material-symbols-rounded" style="font-size:12px;">warning</span>
+              কম
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🧅</div>
+          <div class="p-info">
+            <div class="p-name bn">পেঁয়াজ (দেশি)</div>
+            <div class="p-meta">
+              <span class="bn">লোকাল</span>
+              <span>·</span>
+              <span class="bn">শাকসবজি</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty">২৫</div>
+            <div class="p-unit bn">কেজি</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🧼</div>
+          <div class="p-info">
+            <div class="p-name bn">Lux সাবান (বড়)</div>
+            <div class="p-meta">
+              <span class="bn">Unilever</span>
+              <span>·</span>
+              <span class="bn">প্রসাধনী</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty">৬০</div>
+            <div class="p-unit bn">পিস</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="product-item ripple">
+          <div class="p-avatar">🍵</div>
+          <div class="p-info">
+            <div class="p-name bn">Ispahani চা (৪০০ গ্রাম)</div>
+            <div class="p-meta">
+              <span class="bn">Ispahani</span>
+              <span>·</span>
+              <span class="bn">পানীয়</span>
+            </div>
+          </div>
+          <div class="p-stock">
+            <div class="p-qty">৩৫</div>
+            <div class="p-unit bn">প্যাকেট</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 32px;"></div>
+    </div>
+
+    <!-- FAB -->
+    <button class="fab ripple">
+      <span class="material-symbols-rounded icon">add</span>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bar">
+      <button class="nav-item" onclick="location.href='01-dashboard.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">home</span>
+        <span class="label bn">হোম</span>
+      </button>
+      <button class="nav-item active">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon filled">inventory_2</span>
+        <span class="label bn">পণ্য</span>
+      </button>
+      <button class="nav-item" onclick="location.href='05-purchase.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">local_shipping</span>
+        <span class="label bn">ক্রয়</span>
+      </button>
+      <button class="nav-item" onclick="location.href='06-reports.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">bar_chart</span>
+        <span class="label bn">রিপোর্ট</span>
+      </button>
+      <button class="nav-item" onclick="location.href='07-settings.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">settings</span>
+        <span class="label bn">সেটিংস</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

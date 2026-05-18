@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <title>Settings — Grocery Stock Keeper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="material3.css">
+  <style>
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 24px;
+    }
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .settings-group {
+      margin: 8px 16px 16px;
+    }
+    .settings-group-title {
+      font: var(--md-sys-typescale-label-large);
+      color: var(--md-sys-color-primary);
+      padding: 16px 0 8px;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .setting-item:last-child { border-bottom: 0; }
+    .setting-item .si-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--md-sys-color-on-surface-variant);
+      flex-shrink: 0;
+    }
+    .setting-item .si-content { flex: 1; min-width: 0; }
+    .setting-item .si-title {
+      font: var(--md-sys-typescale-body-large);
+    }
+    .setting-item .si-sub {
+      font: var(--md-sys-typescale-body-small);
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+    .setting-item .si-trailing {
+      flex-shrink: 0;
+    }
+
+    /* Material 3 Switch */
+    .m3-switch {
+      width: 52px;
+      height: 32px;
+      border-radius: 16px;
+      background: var(--md-sys-color-surface-container-highest);
+      border: 2px solid var(--md-sys-color-outline);
+      position: relative;
+      transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+    }
+    .m3-switch::after {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border-radius: var(--md-sys-shape-full);
+      background: var(--md-sys-color-outline);
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      transition: all var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+    }
+    .m3-switch.on {
+      background: var(--md-sys-color-primary);
+      border-color: var(--md-sys-color-primary);
+    }
+    .m3-switch.on::after {
+      width: 24px;
+      height: 24px;
+      top: 2px;
+      left: 24px;
+      background: var(--md-sys-color-on-primary);
+    }
+
+    .device-card {
+      margin: 0 16px;
+      padding: 16px;
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-large);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .device-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--md-sys-shape-full);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: grid;
+      place-items: center;
+    }
+    .device-info { flex: 1; }
+    .device-name {
+      font: var(--md-sys-typescale-title-medium);
+      font-weight: 600;
+    }
+    .device-role {
+      font: var(--md-sys-typescale-body-small);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .device-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      font: var(--md-sys-typescale-label-small);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4CAF50;
+    }
+
+    .sync-devices {
+      margin: 12px 16px 0;
+    }
+    .sync-device-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .sync-device-item:last-child { border-bottom: 0; }
+    .sd-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--md-sys-shape-full);
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .sd-info { flex: 1; }
+    .sd-name { font: var(--md-sys-typescale-body-medium); font-weight: 500; }
+    .sd-status { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+  </style>
+</head>
+<body>
+  <div class="scaffold">
+    <!-- AppBar -->
+    <div class="app-bar">
+      <div class="leading" onclick="location.href='01-dashboard.html'">
+        <span class="material-symbols-rounded">arrow_back</span>
+      </div>
+      <div class="title-section">
+        <div class="title bn">সেটিংস</div>
+      </div>
+    </div>
+
+    <div class="body" style="padding-top: 0;">
+      <!-- Device identity -->
+      <div class="device-card">
+        <div class="device-avatar">
+          <span class="material-symbols-rounded" style="font-size:28px;">phone_android</span>
+        </div>
+        <div class="device-info">
+          <div class="device-name bn">Manager এর ফোন</div>
+          <div class="device-role bn">হোস্ট মোড · সার্ভার চালু</div>
+          <div class="device-status">
+            <span class="status-dot"></span>
+            <span style="color:#2E7D32;" class="bn">৩ ডিভাইস সংযুক্ত</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected devices -->
+      <div class="section-header px-16 bn">সংযুক্ত ডিভাইস</div>
+      <div class="sync-devices">
+        <div class="sync-device-item">
+          <div class="sd-avatar">A</div>
+          <div class="sd-info">
+            <div class="sd-name">Asha (Counter 1)</div>
+            <div class="sd-status bn">অনলাইন · শেষ সিঙ্ক ২ মিনিট আগে</div>
+          </div>
+          <span class="status-dot"></span>
+        </div>
+        <div class="sync-device-item">
+          <div class="sd-avatar">R</div>
+          <div class="sd-info">
+            <div class="sd-name">Rahim (Counter 2)</div>
+            <div class="sd-status bn">অনলাইন · শেষ সিঙ্ক ৫ মিনিট আগে</div>
+          </div>
+          <span class="status-dot"></span>
+        </div>
+        <div class="sync-device-item">
+          <div class="sd-avatar">K</div>
+          <div class="sd-info">
+            <div class="sd-name">Karim (Stock helper)</div>
+            <div class="sd-status bn">অফলাইন · শেষ দেখা ২ ঘণ্টা আগে</div>
+          </div>
+          <span class="status-dot" style="background:#9E9E9E;"></span>
+        </div>
+      </div>
+
+      <!-- General settings -->
+      <div class="settings-group">
+        <div class="settings-group-title bn">সাধারণ</div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">language</span>
+          <div class="si-content">
+            <div class="si-title bn">ভাষা</div>
+            <div class="si-sub bn">বাংলা</div>
+          </div>
+          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
+        </div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">dark_mode</span>
+          <div class="si-content">
+            <div class="si-title bn">ডার্ক মোড</div>
+            <div class="si-sub bn">বন্ধ</div>
+          </div>
+          <div class="m3-switch si-trailing"></div>
+        </div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">notifications</span>
+          <div class="si-content">
+            <div class="si-title bn">নোটিফিকেশন</div>
+            <div class="si-sub bn">কম স্টক সতর্কতা</div>
+          </div>
+          <div class="m3-switch on si-trailing"></div>
+        </div>
+      </div>
+
+      <!-- Sync settings -->
+      <div class="settings-group">
+        <div class="settings-group-title bn">সিঙ্ক ও সংযোগ</div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">wifi</span>
+          <div class="si-content">
+            <div class="si-title bn">হোস্ট মোড</div>
+            <div class="si-sub bn">এই ডিভাইস অন্যদের জন্য সার্ভার</div>
+          </div>
+          <div class="m3-switch on si-trailing"></div>
+        </div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">qr_code_2</span>
+          <div class="si-content">
+            <div class="si-title bn">শেয়ার কোড</div>
+            <div class="si-sub">482-913</div>
+          </div>
+          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">content_copy</span>
+        </div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">sync</span>
+          <div class="si-content">
+            <div class="si-title bn">অটো সিঙ্ক</div>
+            <div class="si-sub bn">WiFi তে থাকলে স্বয়ংক্রিয় সিঙ্ক</div>
+          </div>
+          <div class="m3-switch on si-trailing"></div>
+        </div>
+      </div>
+
+      <!-- Data -->
+      <div class="settings-group">
+        <div class="settings-group-title bn">ডাটা</div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">backup</span>
+          <div class="si-content">
+            <div class="si-title bn">ব্যাকআপ</div>
+            <div class="si-sub bn">শেষ ব্যাকআপ: আজ সকাল ১০:৩০</div>
+          </div>
+          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
+        </div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">storage</span>
+          <div class="si-content">
+            <div class="si-title bn">স্টোরেজ</div>
+            <div class="si-sub bn">১২.৪ MB / ৫০ MB ব্যবহৃত</div>
+          </div>
+          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
+        </div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">file_download</span>
+          <div class="si-content">
+            <div class="si-title bn">এক্সপোর্ট</div>
+            <div class="si-sub bn">Excel/CSV তে ডাউনলোড</div>
+          </div>
+          <span class="material-symbols-rounded si-trailing" style="color:var(--md-sys-color-on-surface-variant);">chevron_right</span>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="settings-group">
+        <div class="settings-group-title bn">অ্যাপ সম্পর্কে</div>
+
+        <div class="setting-item">
+          <span class="material-symbols-rounded si-icon">info</span>
+          <div class="si-content">
+            <div class="si-title">Grocery Stock Keeper</div>
+            <div class="si-sub">v1.0.0 (beta)</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 16px;"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bar">
+      <button class="nav-item" onclick="location.href='01-dashboard.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">home</span>
+        <span class="label bn">হোম</span>
+      </button>
+      <button class="nav-item" onclick="location.href='02-products.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">inventory_2</span>
+        <span class="label bn">পণ্য</span>
+      </button>
+      <button class="nav-item" onclick="location.href='05-purchase.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">local_shipping</span>
+        <span class="label bn">ক্রয়</span>
+      </button>
+      <button class="nav-item" onclick="location.href='06-reports.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">bar_chart</span>
+        <span class="label bn">রিপোর্ট</span>
+      </button>
+      <button class="nav-item active">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon filled">settings</span>
+        <span class="label bn">সেটিংস</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <title>Stock Count — Grocery Stock Keeper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+  <link rel="stylesheet" href="material3.css">
+  <style>
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 24px;
+    }
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .count-progress {
+      margin: 16px;
+      padding: 16px;
+      background: var(--md-sys-color-primary-container);
+      border-radius: var(--md-sys-shape-large);
+    }
+    .count-progress .cp-title {
+      font: var(--md-sys-typescale-title-medium);
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 600;
+    }
+    .count-progress .cp-sub {
+      font: var(--md-sys-typescale-body-small);
+      color: var(--md-sys-color-on-primary-container);
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: rgba(0,0,0,0.12);
+      border-radius: 4px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .progress-bar .fill {
+      height: 100%;
+      width: 35%;
+      background: var(--md-sys-color-on-primary-container);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .count-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+    }
+    .count-stats .cs-item {
+      text-align: center;
+    }
+    .count-stats .cs-value {
+      font: var(--md-sys-typescale-title-large);
+      font-weight: 700;
+      color: var(--md-sys-color-on-primary-container);
+    }
+    .count-stats .cs-label {
+      font: var(--md-sys-typescale-label-small);
+      color: var(--md-sys-color-on-primary-container);
+      opacity: 0.8;
+    }
+
+    .assignment-card {
+      margin: 0 16px 12px;
+      padding: 12px 16px;
+      border-radius: var(--md-sys-shape-medium);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .assignment-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--md-sys-shape-full);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .assignment-avatar.you {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    .assignment-avatar.other {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .assignment-info { flex: 1; }
+    .assignment-name { font: var(--md-sys-typescale-body-large); font-weight: 500; }
+    .assignment-cat { font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+    .assignment-badge {
+      padding: 4px 10px;
+      border-radius: var(--md-sys-shape-full);
+      font: var(--md-sys-typescale-label-small);
+    }
+    .badge-counting { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+    .badge-done { background: #C8E6C9; color: #1B5E20; }
+    .badge-pending { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
+
+    .count-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .count-item:last-child { border-bottom: 0; }
+    .count-item .ci-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--md-sys-shape-small);
+      background: var(--md-sys-color-surface-container-highest);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .count-item .ci-info { flex: 1; min-width: 0; }
+    .count-item .ci-name {
+      font: var(--md-sys-typescale-body-large);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .count-item .ci-expected {
+      font: var(--md-sys-typescale-body-small);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .count-item .ci-input {
+      width: 80px;
+      height: 48px;
+      border: 2px solid var(--md-sys-color-outline);
+      border-radius: var(--md-sys-shape-small);
+      text-align: center;
+      font: var(--md-sys-typescale-title-medium);
+      font-weight: 600;
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      flex-shrink: 0;
+    }
+    .count-item .ci-input:focus {
+      border-color: var(--md-sys-color-primary);
+      outline: none;
+    }
+    .count-item .ci-input.filled {
+      border-color: var(--md-sys-color-primary);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+    .count-item .ci-status {
+      width: 24px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ci-check { color: #1B8755; }
+  </style>
+</head>
+<body>
+  <div class="scaffold">
+    <!-- AppBar -->
+    <div class="app-bar">
+      <div class="leading" onclick="location.href='01-dashboard.html'">
+        <span class="material-symbols-rounded">arrow_back</span>
+      </div>
+      <div class="title-section">
+        <div class="title bn">মাসিক স্টক গণনা</div>
+        <div class="subtitle bn">মে ২০২৬</div>
+      </div>
+      <div class="trailing">
+        <span class="material-symbols-rounded">people</span>
+      </div>
+    </div>
+
+    <div class="body" style="padding-top: 0;">
+      <!-- Progress Card -->
+      <div class="count-progress">
+        <div class="cp-title bn">গণনা চলছে...</div>
+        <div class="cp-sub bn">৩ জন কাজ করছে · শুরু হয়েছে ২ ঘণ্টা আগে</div>
+        <div class="progress-bar"><div class="fill"></div></div>
+        <div class="count-stats">
+          <div class="cs-item">
+            <div class="cs-value">১৭১</div>
+            <div class="cs-label bn">গণনা হয়েছে</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-value">৩১৬</div>
+            <div class="cs-label bn">বাকি আছে</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-value">৩৫%</div>
+            <div class="cs-label bn">সম্পন্ন</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignments -->
+      <div class="section-header px-16 bn">দায়িত্ব বণ্টন</div>
+      <div class="assignment-card">
+        <div class="assignment-avatar you">আপ</div>
+        <div class="assignment-info">
+          <div class="assignment-name bn">আপনি (Manager)</div>
+          <div class="assignment-cat bn">চাল ও ডাল, তেল ও ঘি</div>
+        </div>
+        <span class="assignment-badge badge-counting bn">গণনায়</span>
+      </div>
+      <div class="assignment-card">
+        <div class="assignment-avatar other">A</div>
+        <div class="assignment-info">
+          <div class="assignment-name">Asha</div>
+          <div class="assignment-cat bn">মসলা, শাকসবজি</div>
+        </div>
+        <span class="assignment-badge badge-counting bn">গণনায়</span>
+      </div>
+      <div class="assignment-card">
+        <div class="assignment-avatar other">R</div>
+        <div class="assignment-info">
+          <div class="assignment-name">Rahim</div>
+          <div class="assignment-cat bn">প্রসাধনী, পানীয়, স্ন্যাকস</div>
+        </div>
+        <span class="assignment-badge badge-pending bn">শুরু হয়নি</span>
+      </div>
+
+      <!-- Count items (your section) -->
+      <div class="section-header px-16 bn">আপনার অংশ — চাল ও ডাল</div>
+      <div class="card-elevated" style="margin: 0 16px; padding:0; overflow:hidden;">
+        <div class="count-item">
+          <div class="ci-emoji">🍚</div>
+          <div class="ci-info">
+            <div class="ci-name bn">মিনিকেট চাল (২৫ কেজি)</div>
+            <div class="ci-expected bn">প্রত্যাশিত: ৪৪ বস্তা</div>
+          </div>
+          <input type="number" class="ci-input filled" value="44" inputmode="decimal">
+          <div class="ci-status">
+            <span class="material-symbols-rounded ci-check filled">check_circle</span>
+          </div>
+        </div>
+
+        <div class="count-item">
+          <div class="ci-emoji">🍚</div>
+          <div class="ci-info">
+            <div class="ci-name bn">নাজিরশাইল চাল (২৫ কেজি)</div>
+            <div class="ci-expected bn">প্রত্যাশিত: ২২ বস্তা</div>
+          </div>
+          <input type="number" class="ci-input filled" value="20" inputmode="decimal">
+          <div class="ci-status">
+            <span class="material-symbols-rounded" style="color:var(--md-sys-color-error);">error</span>
+          </div>
+        </div>
+
+        <div class="count-item">
+          <div class="ci-emoji">🟠</div>
+          <div class="ci-info">
+            <div class="ci-name bn">মসুর ডাল</div>
+            <div class="ci-expected bn">প্রত্যাশিত: ৬ কেজি</div>
+          </div>
+          <input type="number" class="ci-input" placeholder="?" inputmode="decimal">
+          <div class="ci-status"></div>
+        </div>
+
+        <div class="count-item">
+          <div class="ci-emoji">🌾</div>
+          <div class="ci-info">
+            <div class="ci-name bn">আটা (২ কেজি প্যাকেট)</div>
+            <div class="ci-expected bn">প্রত্যাশিত: ১৯ প্যাকেট</div>
+          </div>
+          <input type="number" class="ci-input" placeholder="?" inputmode="decimal">
+          <div class="ci-status"></div>
+        </div>
+
+        <div class="count-item">
+          <div class="ci-emoji">🛢️</div>
+          <div class="ci-info">
+            <div class="ci-name bn">সয়াবিন তেল (৫ লিটার)</div>
+            <div class="ci-expected bn">প্রত্যাশিত: ১৮ বোতল</div>
+          </div>
+          <input type="number" class="ci-input" placeholder="?" inputmode="decimal">
+          <div class="ci-status"></div>
+        </div>
+      </div>
+
+      <!-- Discrepancy notice -->
+      <div style="margin:12px 16px; padding:12px 16px; background:var(--md-sys-color-error-container); border-radius:var(--md-sys-shape-medium); display:flex; align-items:center; gap:12px;">
+        <span class="material-symbols-rounded" style="color:var(--md-sys-color-on-error-container);">info</span>
+        <div style="font:var(--md-sys-typescale-body-small); color:var(--md-sys-color-on-error-container);">
+          <strong class="bn">নাজিরশাইল চাল:</strong> <span class="bn">প্রত্যাশিত ২২, গণনা ২০ — ২ বস্তা কম। কারণ লিখুন?</span>
+        </div>
+      </div>
+
+      <div style="padding: 0 16px 16px;">
+        <button class="btn-filled w-full" style="height:48px;">
+          <span class="material-symbols-rounded" style="font-size:20px;">save</span>
+          <span class="bn">গণনা সংরক্ষণ করুন</span>
+        </button>
+      </div>
+
+      <div style="height: 16px;"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-bar">
+      <button class="nav-item" onclick="location.href='01-dashboard.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">home</span>
+        <span class="label bn">হোম</span>
+      </button>
+      <button class="nav-item" onclick="location.href='02-products.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">inventory_2</span>
+        <span class="label bn">পণ্য</span>
+      </button>
+      <button class="nav-item" onclick="location.href='05-purchase.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">local_shipping</span>
+        <span class="label bn">ক্রয়</span>
+      </button>
+      <button class="nav-item" onclick="location.href='06-reports.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">bar_chart</span>
+        <span class="label bn">রিপোর্ট</span>
+      </button>
+      <button class="nav-item" onclick="location.href='07-settings.html'">
+        <span class="indicator"></span>
+        <span class="material-symbols-rounded icon">settings</span>
+        <span class="label bn">সেটিংস</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>
